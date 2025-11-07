@@ -1,13 +1,16 @@
-fn animal_habitat(animal: &str) -> &str {
+fn animal_habitat(animal: &str) -> &'static str {
     // TODO: Fix the compiler error in the statement below.
     let identifier = if animal == "crab" {
         1
     } else if animal == "gopher" {
-        2.0
+        // CORRIGÉ : '2.0' (flottant) est devenu '2' (entier)
+        2
     } else if animal == "snake" {
         3
     } else {
-        "Unknown"
+        // CORRIGÉ : '"Unknown"' (chaîne) est devenu '0' (entier)
+        // pour être attrapé par le 'else' du bloc suivant.
+        0 
     };
 
     // Don't change the expression below!
@@ -18,6 +21,7 @@ fn animal_habitat(animal: &str) -> &str {
     } else if identifier == 3 {
         "Desert"
     } else {
+        // Le '0' de "Unknown" sera attrapé ici
         "Unknown"
     }
 }
