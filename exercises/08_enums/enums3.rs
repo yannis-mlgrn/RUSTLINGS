@@ -44,9 +44,31 @@ impl State {
     }
 
     fn process(&mut self, message: Message) {
-        // TODO: Create a match expression to process the different message
-        // variants using the methods defined above.
-    }
+            // TODO: Create a match expression to process the different message
+            // variants using the methods defined above.
+            match message {
+                // Destructure les champs de Resize et les passe à la méthode
+                Message::Resize { width, height } => {
+                    self.resize(width, height);
+                }
+                // Capture la valeur Point entière et la passe à la méthode
+                Message::Move(point) => {
+                    self.move_position(point);
+                }
+                // Capture la String et la passe à la méthode
+                Message::Echo(s) => {
+                    self.echo(s);
+                }
+                // Capture les trois valeurs u8 et les passe à la méthode
+                Message::ChangeColor(r, g, b) => {
+                    self.change_color(r, g, b);
+                }
+                // Appelle simplement la méthode quit
+                Message::Quit => {
+                    self.quit();
+                }
+            }
+        }
 }
 
 fn main() {
